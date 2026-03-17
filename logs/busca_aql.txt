@@ -1,0 +1,24 @@
+-- QUERY 1: Identificar volume suspeito de logins de rede (Logon Type 3)
+-- Objetivo: Listar quais IPs estão tentando mais conexões SMB na última hora.
+
+SELECT sourceip, username, count(*) as "Total de Logons"
+FROM events
+WHERE qid = 60122 -- ID padrão do QRadar para Windows Login Success
+AND "Logon Type" = 3
+GROUP BY sourceip, username
+ORDER BY "Total de Logons" DESC
+LAST 60 MINUTES
+
+
+---------------------------------------------------------------------------
+
+
+-- QUERY 2: Caçada (Hunting) por Pass-the-Hash
+-- Objetivo: Filtrar eventos onde o KeyLength é 0 (indicativo técnico de PtH).
+
+SELECT sourceip, username, "Logon Process", "Key Length"
+FROM events
+WHERE qid = 60122
+AND "Key Length" = '0'
+AND "Logon Process" = 'NtLmSsp'
+LAST 24 HOURS

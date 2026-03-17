@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-03-20T23:47:12Z",
+  "log_source": "WinServer-Finance01",
+  "event_id": 4624,
+  "description": "An account was successfully logged on.",
+  "event_data": {
+    "TargetUserName": "joao_ti_ferias",
+    "LogonType": 3,
+    "LogonProcessName": "NtLmSsp",
+    "AuthenticationPackageName": "NTLM",
+    "WorkstationName": "PC-ATAQUE-REMOTO",
+    "SourceNetworkAddress": "10.0.5.112",
+    "KeyLength": 0
+  },
+  "qradar_metadata": {
+    "offense_id": 1042,
+    "magnitude": 8,
+    "category": "Authentication.Lateral Movement"
+  }
+}
